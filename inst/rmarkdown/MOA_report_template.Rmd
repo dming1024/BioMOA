@@ -1,0 +1,102 @@
+---
+title: "`r params$title`"
+output:
+  pdf_document:
+    latex_engine: xelatex
+geometry: margin=0.55in
+fontsize: 9pt
+params:
+  title: "MOA Report"
+  disease: "Disease"
+  phenotype: "Phenotype"
+  case_group: "Case"
+  control_group: "Control"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+library(tidyverse)
+library(knitr)
+```
+
+# 1. Research Question
+
+This report focuses on **`r params$phenotype`**, comparing **`r params$case_group`** vs **`r params$control_group`**, aiming to distill key pathways, candidate core genes, and verifiable mechanistic hypotheses from omics data.
+
+**Disease/Background:** `r params$disease`
+
+# 2. Data and Analysis Workflow
+
+The analysis pipeline includes: data loading and preprocessing, sample QC, PCA, differential expression analysis, multi-database functional enrichment (GO BP / KEGG / Hallmark GSEA), candidate core gene prioritization, AI-assisted mechanism exploration, mechanism model construction, and experimental validation suggestions.
+
+```{r pca, fig.width=5, fig.height=4}
+if (file.exists("results/qc/PCA_samples.pdf")) {
+  knitr::include_graphics("results/qc/PCA_samples.pdf")
+}
+```
+
+# 3. Key Differential Pathways
+
+This module integrates GO BP, KEGG, and Hallmark GSEA results, prioritizing biological themes that appear consistently across multiple databases or analytical levels, rather than focusing on a single predefined pathway.
+
+```{r enrichment-table}
+enrich_file <- "results/enrichment/enrichment_summary_for_AI.csv"
+if (file.exists(enrich_file)) {
+  enrich <- read.csv(enrich_file)
+  if (nrow(enrich) > 0) {
+    enrich %>%
+      dplyr::select(source, direction, Description, p.adjust) %>%
+      head(10) %>%
+      kable(digits = 3, caption = "Top enrichment terms across databases")
+  } else {
+    cat("No enrichment results available.")
+  }
+} else {
+  cat("Enrichment results not yet generated. Run BioMOA::run_enrichment_analysis() first.")
+}
+```
+
+# 4. Candidate Core Genes
+
+Candidate core genes are ranked by a composite score incorporating differential expression significance, fold-change magnitude, and enrichment pathway membership count.
+
+```{r core-genes-table}
+core_file <- "results/core_genes/top_core_genes.csv"
+if (file.exists(core_file)) {
+  core <- read.csv(core_file)
+  if (nrow(core) > 0) {
+    core %>%
+      dplyr::select(gene, log2FoldChange, padj, n_enriched_terms, core_score) %>%
+      head(10) %>%
+      kable(digits = 3, caption = "Top prioritized core genes")
+  } else {
+    cat("No core genes identified.")
+  }
+} else {
+  cat("Core gene results not yet generated. Run BioMOA::run_core_gene_prioritization() first.")
+}
+```
+
+# 5. Mechanism Model
+
+```{r mechanism-diagram, fig.width=7, fig.height=3}
+diagram_file <- "results/figures/mechanism_diagram.png"
+if (file.exists(diagram_file)) {
+  knitr::include_graphics(diagram_file)
+} else {
+  cat("Mechanism diagram not yet generated. Run BioMOA::generate_mechanism_diagram() first.")
+}
+```
+
+# 6. Experimental Validation Suggestions
+
+We recommend validation experiments centered on candidate core genes and key pathways, including:
+
+- **qPCR / Western blot** to validate key genes and pathway markers;
+- **siRNA / CRISPR knockdown** or **overexpression** to validate candidate gene function;
+- **Pharmacological intervention** or **combination therapy** to validate pathway dependency;
+- **Phenotype assays** to verify changes in proliferation, apoptosis, migration, invasion, or drug sensitivity.
+
+# 7. Deliverables Example
+
+This report demonstrates a complete chain of deliverables from omics data to mechanistic hypotheses, including QC plots, differential analysis, functional enrichment, core gene screening, mechanism models, validation experiment suggestions, and manuscript-ready results paragraphs. This workflow is applicable to project design, SCI results supplementation, reviewer response, and mechanism exploration research services.

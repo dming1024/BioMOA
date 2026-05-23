@@ -1,0 +1,16 @@
+# R package build artifacts
+*.tar.gz
+*.Rcheck/
+.Rproj.user/
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,48 @@
+Package: BioMOA
+Type: Package
+Title: Mechanism of Action Discovery from Omics Data
+Version: 1.0.1
+Authors@R: c(
+    person("BioMOA", role = c("aut", "cre"),
+           email = "biomoa@example.com"))
+Description: An integrated transcriptomics-to-mechanism analysis pipeline that
+    takes RNA-seq count data and sample annotation as input, performs differential
+    expression analysis (DESeq2/limma), multi-database enrichment analysis (GO,
+    KEGG, Hallmark GSEA), core gene prioritization via multi-factorial scoring,
+    AI-assisted mechanism exploration, mechanism diagram generation, and
+    one-page PDF report rendering. Designed for mechanism-of-action (MOA)
+    discovery in drug resistance and other biomedical research contexts.
+License: MIT + file LICENSE
+URL: https://github.com/BioMOA/BioMOA
+BugReports: https://github.com/BioMOA/BioMOA/issues
+Depends:
+    R (>= 4.0.0)
+Imports:
+    tidyverse,
+    yaml,
+    pheatmap,
+    RColorBrewer,
+    ggrepel,
+    DiagrammeR,
+    htmlwidgets,
+    rmarkdown,
+    httr,
+    jsonlite,
+    DESeq2,
+    limma,
+    clusterProfiler,
+    org.Hs.eg.db,
+    msigdbr,
+    fgsea,
+    data.table
+Suggests:
+    edgeR,
+    ReactomePA,
+    httr2,
+    patchwork,
+    ggpubr,
+    knitr,
+    webshot
+Encoding: UTF-8
+VignetteBuilder: knitr
+Config/roxygen2/version: 8.0.0

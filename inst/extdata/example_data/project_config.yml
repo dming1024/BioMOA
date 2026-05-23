@@ -1,0 +1,47 @@
+# BioVibeR-MOA Project Configuration
+# ====================================
+
+project:
+  project_id: "EGFR_TKI_resistance_MOA"
+  title: "从公开转录组数据解析 EGFR-TKI 获得性耐药机制"
+  disease: "EGFR-mutant non-small cell lung cancer"
+  phenotype: "EGFR-TKI resistance"
+  treatment: "erlotinib"
+  species: "Homo sapiens"
+
+input:
+  expression_file: "data/raw/expression_matrix.csv"
+  sample_info_file: "data/raw/sample_info.csv"
+  expression_type: "count"   # count / tpm / fpkm / protein_intensity
+  gene_id_type: "SYMBOL"     # SYMBOL / ENSEMBL / ENTREZID
+
+design:
+  sample_col: "Sample"
+  group_col: "Group"
+  control_group: "Parental"
+  case_group: "Resistant"
+  batch_cols: [""]
+
+deg:
+  method: "DESeq2"           # DESeq2 / limma / limma_voom
+  padj_cutoff: 0.05
+  logfc_cutoff: 1
+
+enrichment:
+  databases:
+    - "GO_BP"
+    - "KEGG"
+    - "Reactome"
+    - "Hallmark"
+  min_gene_set_size: 10
+  max_gene_set_size: 500
+  gsea_metric: "stat"
+
+core_gene:
+  top_n: 30
+  use_mechanism_score: true
+
+report:
+  output_format: "pdf"
+  language: "Chinese"
+  report_type: "one_page"
